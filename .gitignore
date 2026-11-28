@@ -1,0 +1,14 @@
+# Virtual environment
+venv/
+.env/
+*.pyc
+__pycache__/
+
+# Sensitive files
+vault.json
+*.key
+master.key
+
+# OS files
+.DS_Store
+Thumbs.db
