@@ -50,3 +50,38 @@ def load_vault(fernet: Fernet) -> dict:
     
     with open(VAULT_FILE, "rb") as f:
         encrypted_data = f.read()
+         try:
+        decrypted = fernet.decrypt(encrypted_data)
+        return json.loads(decrypted.decode())
+    except Exception:
+        print("\n[!] Wrong master password or corrupted vault!")
+        exit(1)
+
+def save_vault(vault: dict, fernet: Fernet):
+    """Encrypt and save the vault."""
+    data = json.dumps(vault, indent=2).encode()
+    encrypted = fernet.encrypt(data)
+    with open(VAULT_FILE, "wb") as f:
+        f.write(encrypted)
+
+def initialize_or_unlock() -> Fernet:
+    """First-time setup or unlock existing vault."""
+    if not os.path.exists(SALT_FILE):
+        print("=== Welcome to PassForge ===")
+        print("First time setup. Create a strong Master Password.\n")
+        while True:
+            master = getpass("Create Master Password: ")
+            confirm = getpass("Confirm Master Password: ")
+            if master == confirm and len(master) >= 8:
+                break
+            print("Passwords don't match or too short (min 8 characters). Try again.\n")
+        
+        salt = os.urandom(16)
+        with open(SALT_FILE, "wb") as f:
+            f.write(salt)
+        
+        key = derive_key(master, salt)
+        fernet = Fernet(key)
+        save_vault({}, fernet)  # Create empty vault
+        print("\n[+] Vault created successfully!\n")
+        return fernet
