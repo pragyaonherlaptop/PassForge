@@ -31,3 +31,11 @@ def derive_key(master_password: str, salt: bytes) -> bytes:
     chars = string.ascii_letters + string.digits
     if use_symbols:
         chars += "!@#$%^&*()-_=+[]{}|;:,.<>?"
+         # Ensure at least one of each required type
+    password = [
+        secrets.choice(string.ascii_lowercase),
+        secrets.choice(string.ascii_uppercase),
+        secrets.choice(string.digits),
+    ]
+    if use_symbols:
+        password.append(secrets.choice("!@#$%^&*()-_=+[]{}|;:,.<>?"))
