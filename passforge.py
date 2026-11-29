@@ -26,3 +26,8 @@ def derive_key(master_password: str, salt: bytes) -> bytes:
     )
     key = base64.urlsafe_b64encode(kdf.derive(master_password.encode()))
     return key
+    def generate_password(length: int = 16, use_symbols: bool = True) -> str:
+    """Generate a strong random password."""
+    chars = string.ascii_letters + string.digits
+    if use_symbols:
+        chars += "!@#$%^&*()-_=+[]{}|;:,.<>?"
