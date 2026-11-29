@@ -85,3 +85,13 @@ def initialize_or_unlock() -> Fernet:
         save_vault({}, fernet)  # Create empty vault
         print("\n[+] Vault created successfully!\n")
         return fernet
+         else:
+        with open(SALT_FILE, "rb") as f:
+            salt = f.read()
+        
+        master = getpass("Enter Master Password: ")
+        key = derive_key(master, salt)
+        return Fernet(key)
+
+def print_menu():
+    print("""
