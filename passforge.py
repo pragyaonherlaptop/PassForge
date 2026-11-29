@@ -2,3 +2,27 @@
 """
 PassForge - Secure Password Generator & Local Password Manager
 """
+import os
+import json
+import secrets
+import string
+import hashlib
+import base64
+from getpass import getpass
+from cryptography.fernet import Fernet
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+
+VAULT_FILE = "vault.json"
+SALT_FILE = "salt.bin"
+
+def derive_key(master_password: str, salt: bytes) -> bytes:
+    """Derive a strong encryption key from the master password."""
+    kdf = PBKDF2HMAC(
+        algorithm=hashes.SHA256(),
+        length=32,
+        salt=salt,
+        iterations=480_000,
+    )
+    key = base64.urlsafe_b64encode(kdf.derive(master_password.encode()))
+    return key
