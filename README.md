@@ -14,3 +14,11 @@ Generate strong passwords and store them safely in an encrypted local vault.
 - Add / View / Retrieve / Delete credentials
 - Completely offline — no data leaves your computer
 
+## Installation
+
+```bash
+git clone https://github.com/YOUR_/PassForge.git
+cd PassForge
+python -m venv venv
+source venv/bin/activate        # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
