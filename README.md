@@ -17,7 +17,7 @@ Generate strong passwords and store them safely in an encrypted local vault.
 ## Installation
 
 ```bash
-git clone https://github.com/YOUR_/PassForge.git
+git clone https://github.com/pragyaonherlaptop/PassForge.git
 cd PassForge
 python -m venv venv
 source venv/bin/activate        # On Windows: venv\Scripts\activate
