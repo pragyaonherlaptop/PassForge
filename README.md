@@ -1,5 +1,5 @@
 
-# PassForge
+# PassForge 🔒︎🗝
 
 **Secure Password Generator & Local Password Manager**
 
