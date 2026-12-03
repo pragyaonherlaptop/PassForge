@@ -13,7 +13,8 @@
       <h1>PassForge</h1>
       <p>Secure Password Generator & Manager</p>
     </header>
- <!-- Password Generator -->
+
+    <!-- Password Generator -->
     <section class="card">
       <h2>Password Generator</h2>
       
@@ -21,11 +22,20 @@
         <input type="text" id="generatedPassword" readonly placeholder="Your password will appear here">
         <button id="copyBtn" title="Copy">📋</button>
       </div>
+
       <div class="controls">
         <div class="control-group">
           <label>Length: <span id="lengthValue">16</span></label>
           <input type="range" id="length" min="8" max="32" value="16">
         </div>
+
+        <div class="checkboxes">
+          <label><input type="checkbox" id="uppercase" checked> Uppercase (A-Z)</label>
+          <label><input type="checkbox" id="lowercase" checked> Lowercase (a-z)</label>
+          <label><input type="checkbox" id="numbers" checked> Numbers (0-9)</label>
+          <label><input type="checkbox" id="symbols" checked> Symbols (!@#$)</label>
+        </div>
+
         <button id="generateBtn" class="btn primary">Generate Password</button>
       </div>
     </section>
@@ -40,17 +50,8 @@
         <button id="saveBtn" class="btn primary">Save to Vault</button>
       </div>
     </section>
-    <!-- Save Password -->
-    <section class="card">
-      <h2>Save Password</h2>
-      <div class="form-group">
-        <input type="text" id="service" placeholder="Service / Website (e.g. Gmail)">
-        <input type="text" id="username" placeholder="Username / Email">
-        <input type="text" id="passwordToSave" placeholder="Password (or generate above)">
-        <button id="saveBtn" class="btn primary">Save to Vault</button>
-      </div>
-    </section>
-     <!-- Saved Passwords -->
+
+    <!-- Saved Passwords -->
     <section class="card">
       <div class="section-header">
         <h2>Your Vault</h2>
@@ -60,7 +61,7 @@
         <p class="empty">No passwords saved yet.</p>
       </div>
     </section>
-    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
